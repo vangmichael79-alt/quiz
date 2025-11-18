@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz en temps réel</title>
+<style>
+body { font-family: Arial; background: #000; color: white; text-align:center; margin:0; padding:0; }
+.container { max-width:600px; margin:50px auto; background:#111; padding:20px; border-radius:10px; }
+h1 { margin-top:0; }
+button { padding:10px 20px; margin:10px; font-size:16px; cursor:pointer; border:none; border-radius:6px; background:#2b6cb0; color:white; transition: transform 0.2s;}
+button:hover { transform: scale(1.1);}
+.hidden { display:none; }
+#players { margin-top:10px; font-size:14px; color:#aaa;}
+</style>
+</head>
+<body>
+<div class="container">
+
+    <div id="joinDiv">
+        <h1>Bienvenue au Quiz</h1>
+        <input type="text" id="nameInput" placeholder="Entrez votre prénom">
+        <button id="joinBtn">Rejoindre</button>
+    </div>
+
+    <div id="quizDiv" class="hidden">
+        <p id="question"></p>
+        <div id="answers"></div>
+        <p>Temps restant : <span id="timer">15</span>s</p>
+        <button id="nextBtn">Question suivante</button>
+        <div id="players"></div>
+    </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
